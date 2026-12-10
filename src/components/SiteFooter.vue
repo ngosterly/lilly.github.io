@@ -1,11 +1,12 @@
 <script setup>
 import { Code, Mail } from '@lucide/vue'
+import { sitePath } from '../sitePath.js'
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="footer-inner mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-6 sm:flex-row">
-      <a class="footer-brand" href="/#home"
+      <a class="footer-brand" :href="sitePath('#home')"
         >Lilly Ngo <span>© {{ new Date().getFullYear() }}</span></a
       >
       <p>Made with Love!</p>

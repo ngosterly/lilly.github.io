@@ -1,3 +1,5 @@
+import { sitePath } from '../sitePath.js'
+
 export const projects = [
   {
     number: '01',
@@ -59,7 +61,7 @@ export const projects = [
       'Combined categorical and continuous-feature modeling to balance classification performance with computational efficiency.',
     role: 'Research project',
     tags: ['Python', 'Naïve Bayes', 'Health data'],
-    resources: [{ href: '/docu/HeartPrediction.pdf', label: 'Read paper' }],
+    resources: [{ href: sitePath('docu/HeartPrediction.pdf'), label: 'Read paper' }],
   },
   {
     number: '05',
@@ -74,12 +76,12 @@ export const projects = [
       'Pairing multiplicative inverses reduced the cases needed to map zero locations. The results also show the growth-rate dimension approaching 2 as the prime power increases.',
     role: 'Research team of five · Mentor: Dr. Michael Bardzell',
     tags: ['Cellular automata', 'Number theory', 'Fractal dimensions'],
-    image: '/images/ZeroLocations.jpeg',
+    image: sitePath('images/ZeroLocations.jpeg'),
     imageAlt: 'Poster about zero locations and growth rate dimensions in cellular automata',
     resources: [
-      { href: '/images/ZeroLocations.jpeg', label: 'View poster' },
+      { href: sitePath('images/ZeroLocations.jpeg'), label: 'View poster' },
       {
-        href: '/docu/Investigations%20of%20Fractal%20Dimensions%20in%20Cellular%20Automata.pdf',
+        href: sitePath('docu/Investigations%20of%20Fractal%20Dimensions%20in%20Cellular%20Automata.pdf'),
         label: 'Read paper',
       },
     ],
@@ -97,9 +99,9 @@ export const projects = [
       'The models often reflected occupational gender stereotypes—for example, associating nurses and secretaries with women and professors and coaches with men. Follow-up questions rarely changed initial answers.',
     role: 'Independent researcher · Mentor: Dr. Xiaohong Wang',
     tags: ['Large language models', 'AI ethics', 'Prompt design', 'Data analysis'],
-    image: '/images/HiddenGenderBias.jpeg',
+    image: sitePath('images/HiddenGenderBias.jpeg'),
     imageAlt: 'Poster presenting research on hidden gender bias in large language models',
-    resources: [{ href: '/images/HiddenGenderBias.jpeg', label: 'View poster' }],
+    resources: [{ href: sitePath('images/HiddenGenderBias.jpeg'), label: 'View poster' }],
   },
   {
     number: '07',
@@ -128,7 +130,7 @@ export const projects = [
       'This remained a research and startup-development proposal and was not launched. I did not pursue the opportunity because I had already received a research grant.',
     role: 'Proposal author',
     tags: ['SaaS concept', 'BEPS', 'API integration', 'Research proposal'],
-    resources: [{ href: '/docu/Emissions%20Grant%20Proposal%20.pdf', label: 'View proposal' }],
+    resources: [{ href: sitePath('docu/Emissions%20Grant%20Proposal%20.pdf'), label: 'View proposal' }],
   },
   {
     number: '09',
@@ -158,6 +160,6 @@ export const projects = [
       'Modeled a 100,000-unit first-year goal, a $5.41M Americas launch budget, and break-even at about 16,100 units—64% of the regional target.',
     role: 'Individual project · UMGC MBA',
     tags: ['Market analysis', 'Positioning', 'Budgeting', 'Launch planning'],
-    resources: [{ href: '/docu/MRKT%20600%20-%20Marketing%20Plan.pdf', label: 'View marketing plan' }],
+    resources: [{ href: sitePath('docu/MRKT%20600%20-%20Marketing%20Plan.pdf'), label: 'View marketing plan' }],
   },
 ]

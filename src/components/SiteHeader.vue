@@ -1,15 +1,16 @@
 <script setup>
 import { ref } from 'vue'
 import { ArrowUpRight, Menu, X } from '@lucide/vue'
+import { sitePath } from '../sitePath.js'
 
 const menuOpen = ref(false)
 
 const links = [
-  { label: 'Home', href: '/#home' },
-  { label: 'Overview', href: '/#work' },
-  { label: 'Projects', href: '/projects.html' },
-  { label: 'About', href: '/#about' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Home', href: sitePath('#home') },
+  { label: 'Overview', href: sitePath('#work') },
+  { label: 'Projects', href: sitePath('projects.html') },
+  { label: 'About', href: sitePath('#about') },
+  { label: 'Contact', href: sitePath('#contact') },
 ]
 
 function closeMenu() {
@@ -20,7 +21,7 @@ function closeMenu() {
 <template>
   <header class="site-header">
     <nav class="nav-wrap mx-auto flex max-w-6xl items-center justify-between px-6" aria-label="Main navigation">
-      <a class="wordmark" href="/#home" aria-label="Lilly Ngo, home" @click="closeMenu">
+      <a class="wordmark" :href="sitePath('#home')" aria-label="Lilly Ngo, home" @click="closeMenu">
         <span class="wordmark-mark">ln</span>
         <span>Lilly Ngo</span>
       </a>
@@ -39,7 +40,7 @@ function closeMenu() {
 
       <div id="primary-navigation" class="nav-links" :class="{ 'nav-links-open': menuOpen }">
         <a v-for="link in links" :key="link.href" :href="link.href" @click="closeMenu">{{ link.label }}</a>
-        <a class="resume-link" href="/docu/LillyN-PMResume.pdf" target="_blank" rel="noopener noreferrer">
+        <a class="resume-link" :href="sitePath('docu/LillyN-PMResume.pdf')" target="_blank" rel="noopener noreferrer">
           Résumé <ArrowUpRight :size="15" aria-hidden="true" />
         </a>
       </div>

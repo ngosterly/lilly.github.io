@@ -1,10 +1,13 @@
 <script setup>
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from '@lucide/vue'
+import HeroBubbles from './components/other/HeroBubbles.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
-import MofuSvg from './components/svgs/mofu.vue'
+import MofuSvg from './components/other/MofuSVG.vue'
+import CoffeeCup from './components/other/CoffeeSVG.vue'
 import { projects } from './data/projects.js'
+import { sitePath } from './sitePath.js'
 
 const featuredProjects = projects.filter((project) => project.featured)
 </script>
@@ -15,43 +18,47 @@ const featuredProjects = projects.filter((project) => project.featured)
 
     <!-- hero section -->
     <main>
-      <section id="home" class="hero-section mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> SOFTWARE DEVELOPER · MBA CANDIDATE</p>
-          <h1>Building the tools<br />teams actually <span>use.</span></h1>
-          <p class="hero-description">
-            I’m Lilly, a software developer with experience building internal tools and coordinating cross-functional
-            work. I translate stakeholder needs into clear scope, practical plans, and solutions teams can use.
-          </p>
-          <div class="hero-actions">
-            <a class="primary-button" href="/projects.html">
-              Explore my projects <ArrowRight :size="17" aria-hidden="true" />
-            </a>
-            <a class="text-link" href="#about">A little about me <ArrowDown :size="15" aria-hidden="true" /></a>
-          </div>
-          <div class="hero-note">
-            <span class="note-line"></span>
-            <p>It's nice to meet you! <3 </p>
-          </div>
-        </div>
 
-        <!-- portrait area -->
-        <div class="portrait-wrap">
-          <div class="portrait-blob" aria-hidden="true"></div>
-          <div class="portrait-frame">
-            <img src="/images/me.PNG" alt="Portrait of Lilly Ngo" class="portrait-image" />
-            <div class="portrait-caption">
-              <span class="portrait-caption-dot"></span>
-              <div>
-                <strong>Lilly Ngo</strong>
-                <span>Software Engineer I</span>
-              </div>
+      <div class="hero-backdrop">
+        <HeroBubbles />
+        <section id="home" class="hero-section mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> SOFTWARE DEVELOPER · MBA CANDIDATE</p>
+            <h1>Building the tools<br />teams actually <span>use.</span></h1>
+            <p class="hero-description">
+              I’m Lilly, a software developer with experience building internal tools and coordinating cross-functional
+              work. I translate stakeholder needs into clear scope, practical plans, and solutions teams can use.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" :href="sitePath('projects.html')">
+                Explore my projects <ArrowRight :size="17" aria-hidden="true" />
+              </a>
+              <a class="text-link" href="#about">A little about me <ArrowDown :size="15" aria-hidden="true" /></a>
+            </div>
+            <div class="hero-note">
+              <span class="note-line"></span>
+              <p>It's nice to meet you! <3</p>
             </div>
           </div>
-          <div class="orbit-note orbit-note-top"><span>↙</span>plans trips around food only</div>
-          <div class="orbit-note orbit-note-bottom">chronically listening to music <span>♫</span></div>
-        </div>
-      </section>
+
+          <!-- portrait area -->
+          <div class="portrait-wrap">
+            <div class="portrait-blob" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img :src="sitePath('images/me.PNG')" alt="Portrait of Lilly Ngo" class="portrait-image" />
+              <div class="portrait-caption">
+                <span class="portrait-caption-dot"></span>
+                <div>
+                  <strong>Lilly Ngo</strong>
+                  <span>Software Engineer I</span>
+                </div>
+              </div>
+            </div>
+            <div class="orbit-note orbit-note-top"><span>↙</span>plans trips around food only</div>
+            <div class="orbit-note orbit-note-bottom">chronically listening to music <span>♫</span></div>
+          </div>
+        </section>
+      </div>
 
       <section id="work" class="work-section section-pad">
         <div class="section-inner mx-auto max-w-6xl px-6">
@@ -69,7 +76,7 @@ const featuredProjects = projects.filter((project) => project.featured)
           <div class="project-grid">
             <ProjectCard v-for="project in featuredProjects" :key="project.id" :project="project" compact />
           </div>
-          <a class="all-projects-link" href="/projects.html">
+          <a class="all-projects-link" :href="sitePath('projects.html')">
             Browse all {{ projects.length }} projects <ArrowUpRight :size="16" aria-hidden="true" />
           </a>
         </div>
@@ -87,11 +94,7 @@ const featuredProjects = projects.filter((project) => project.featured)
                 <span class="stamp-star">✳</span>
               </div>
 
-              <div
-                class="about-stamp about-stamp--cat"
-                role="img"
-                aria-label="Co-worker: My cat Mofu!"
-              >
+              <div class="about-stamp about-stamp--cat" role="img" aria-label="Co-worker: My cat Mofu!">
                 <MofuSvg class="stamp-icon" />
                 <span>CO-WORKER:<br />MY CAT MOFU!</span>
               </div>
@@ -137,6 +140,7 @@ const featuredProjects = projects.filter((project) => project.featured)
 
       <section id="contact" class="contact-section section-pad">
         <div class="contact-inner mx-auto max-w-6xl px-6">
+          <CoffeeCup class="contact-cup" />
           <p class="eyebrow">LET’S CONNECT! ⸜(｡˃ ᵕ ˂ )⸝♡</p>
           <h2>Up for a coffee chat?<br /><span>First round's on me!</span></h2>
           <p class="contact-copy">Virtual coffee works too. I’d love to hear from you!</p>
@@ -152,7 +156,14 @@ const featuredProjects = projects.filter((project) => project.featured)
 </template>
 
 <style scoped>
+.hero-backdrop {
+  position: relative;
+  overflow: hidden;
+}
+
 .hero-section {
+  position: relative;
+  z-index: 1;
   min-height: 660px;
   padding-top: 66px;
   padding-bottom: 92px;
@@ -523,6 +534,10 @@ const featuredProjects = projects.filter((project) => project.featured)
 
 .experience-note strong {
   color: #343c4e;
+}
+
+.contact-cup {
+  margin-bottom: 14px;
 }
 
 .contact-section {

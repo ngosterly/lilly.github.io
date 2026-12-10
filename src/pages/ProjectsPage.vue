@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SiteHeader from '../components/SiteHeader.vue'
 import { projects } from '../data/projects.js'
+import { sitePath } from '../sitePath.js'
 
 const engineeringProjects = projects.filter((project) => project.section === 'engineering')
 const mbaProjects = projects.filter((project) => project.section === 'mba')
@@ -17,7 +18,7 @@ const mbaProjects = projects.filter((project) => project.section === 'mba')
       <!-- intro section -->
       <section class="projects-page-intro section-pad">
         <div class="projects-page-heading mx-auto max-w-6xl px-6">
-          <a class="back-link" href="/#work"><ArrowLeft :size="15" aria-hidden="true" /> Back to overview</a>
+          <a class="back-link" :href="sitePath('#work')"><ArrowLeft :size="15" aria-hidden="true" /> Back to overview</a>
           <p class="eyebrow">SOFTWARE ENGINEERING · MBA COURSEWORK</p>
           <h1>Projects &amp; <span>Coursework.</span></h1>
           <div class="projects-page-summary">
